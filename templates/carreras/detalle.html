@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Detalle de Carrera{% endblock %}
+
+{% block content %}
+<div class="card shadow-sm mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            <div>
+                <h2 class="card-title">{{ carrera.nombre }}</h2>
+                <p class="text-muted mb-0">{{ carrera.descripcion or 'Sin descripción.' }}</p>
+            </div>
+            <a href="{{ url_for('listar_carreras') }}" class="btn btn-secondary">Volver a Carreras</a>
+        </div>
+    </div>
+</div>
+
+<h4>Estudiantes inscritos ({{ estudiantes|length }})</h4>
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-striped mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Apellido</th>
+                    <th>Nombre</th>
+                    <th>Correo</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for e in estudiantes %}
+                <tr>
+                    <td>{{ e.id }}</td>
+                    <td>{{ e.apellido }}</td>
+                    <td>{{ e.nombre }}</td>
+                    <td>{{ e.correo }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">Esta carrera aún no tiene estudiantes.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
