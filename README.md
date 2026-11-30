@@ -17,3 +17,6 @@
    python -m venv venv
    venv\Scripts\activate
    pip install -r requirements.txt
+
+## Link
+ https://github.com/rosamamani/practica2-crud-flask.git
